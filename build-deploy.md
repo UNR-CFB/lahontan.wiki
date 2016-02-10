@@ -11,16 +11,16 @@ Make a build directory.  This directory will contain all of the applications and
 
     `cd src/samtools`
 
-2. Configure samtools.
+1. Configure samtools.
 
     `./configure`
 
-3. If there were no configuration errors, build and install samtools.
+1. If there were no configuration errors, build and install samtools.
 
     `make`
     `make prefix=../../build/samtools install`
 
-4. Change to the project root directory.
+1. Change to the project root directory.
 
     `cd ../../`
 
@@ -29,16 +29,16 @@ Make a build directory.  This directory will contain all of the applications and
 
     `cd src/seqtk`
 
-2. Build SeqTk.
+1. Build SeqTk.
 
     `make`
 
-3. Install SeqTk.
+1. Install SeqTk.
 
     `mkdir ../../build/seqtk`
     `cp seqtk trimadap ../../build/seqtk`
 
-4. Change to the project root directory.
+1. Change to the project root directory.
 
     `cd ../../`
 
@@ -49,11 +49,11 @@ The bin directory contains ready-to-run binaries of pipeline applications.
 
     `cd bin`
 
-2. Copy binaries to the build directory.
+1. Copy binaries to the build directory.
 
     `cp -r * ../build/`
 
-3. Change to the project root directory.  The RNA-Seq pipeline is now built.
+1. Change to the project root directory.  The RNA-Seq pipeline is now built.
 
     `cd ../`
 
@@ -62,28 +62,42 @@ The build directory contains the RNA-Seq pipeline.  It can be renamed and moved 
 
 Once the build directory is moved to its final location, applications can be added to the user's path to make execution simpler.  The following instructions assume you are in the build directory.
 
+1. Add a RNA-Seq pipeline directory to the user environment.
+
+    ``echo 'export RNASEQDIR='`pwd` >> $HOME/.bashrc``    
+
+1. Add FastQC to the user path.
+
+    `cd FastQC/`  
+    ``echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``  
+    `cd ../`
+
 1. Add hisat2 to the user path.
 
     `cd hisat2/`  
     ``echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``  
     `cd ../`
 
-2. Add ncbi-blast to the user path.
+1. Add ncbi-blast to the user path.
 
     `cd ncbi-blast/bin/`  
     ``echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``  
     `cd ../../`
 
-3. Add samtools to the user path.
+1. Add samtools to the user path.
 
     `cd samtools/bin/`  
     ``echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``  
     `cd ../../`
 
-4. Add subread to the user path.
+1. Add subread to the user path.
 
     `cd subread/bin/`  
     ``echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``  
     `cd ../../`
+
+1. Source the new user environment.
+
+    `source ~/.bashrc`
 
 Deployment is complete. 
