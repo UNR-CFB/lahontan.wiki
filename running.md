@@ -8,34 +8,82 @@ You will need:
 * A GTF-format file for containing the gene and exon coordinates for your reference genome
 * A reference transcriptome (or some set of known transcripts) for your organism 
 
+###Put your reads somewhere
+Let's put them somewhere just outside of the git repo (we should change this to inside the repo w/ gitignore files later)
+```
+    cd $RNASEQDIR
+    cd ..
+    mkdir mouse_data
+    cd mouse_data
+```
+now copy or move your reads into the `mouse_data` directory
+###Put your reference genome+gtf+transcripts somewhere else
+Let's use Ensembl's mouse reference, release 83. Let's also put them somewhere just outside of the git repo (we should change this to inside the repo w/ gitignore files later)
+```
+    cd $RNASEQDIR
+    cd ..
+    mkdir mouse_refs
+    cd mouse_refs
+    ncftpget ftp://ftp.ensembl.org/pub/release-83/fasta/mus_musculus/dna/Mus_musculus.GRCm38.dna.toplevel.fa.gz
+    ncftpget ftp://ftp.ensembl.org/pub/release-83/fasta/mus_musculus/Mus_musculus.GRCm38.cdna.all.fa.gz
+    ncftpget ftp://ftp.ensembl.org/pub/release-83/gtf/mus_musculus/Mus_musculus.GRCm38.83.chr.gtf.gz
+    gunzip *.gz
+```
+
+### Determine the number of cpu your machine can use. 
+Type `top -s` and press `1` to see the cpu listing. Press `q` to exit. Commands below will assume you wish to use 8 CPUs for multi-threaded operations.
+
 ## Quality Control
 ### Run fastqc to diagnose problems in your raw inputs
-`fastqc -t N *.fq.gz`
+`cd $RNASEQDIR/../mouse_data/`
+`fastqc -t 8 -o fastqc1 *.fq.gz`
 ### Inspect fastqc output: 
-* record the Illumina version # and determine if phred33 or phred64 encoded [fastq format](https://en.wikipedia.org/wiki/FASTQ_format#Encoding)
+* Open the fastqc html output in a web browser. Observe the Illumina version # and determine if phred33 or phred64 encoded [fastq format](https://en.wikipedia.org/wiki/FASTQ_format#Encoding). 
 * pay special attn to named over-represented sequences
 
 ### Trim adapters and low-quality / poly-N using trimmomatic
-`java -jar trimmomatic[].jar `
+```
+    java -jar $RNASEQDIR/build/Trimmomatic/trimmomatic-0.32.jar \
+    PE -threads 4 -phred33 \
+    sample1_R1.fq.gz \
+    sample1_R2.fq.gz \
+    sample1_R1.P.trim.fq.gz \
+    sample1_R1.U.trim.fq.gz \
+    sample1_R2.P.trim.fq.gz \
+    sample1_R2.U.trim.fq.gz \
+    ILLUMINACLIP:$RNASEQDIR/build/Trimmomatic/adapters/TruSeq3-PE-2.fa:2:30:10 LEADING:5 TRAILING:5 SLIDINGWINDOW:4:5 MINLEN:25
+```
 
-### Run fastqc on trimmed sequences
-`fastqc -t N *.fq.gz`
+### Run fastqc on trimmed paired sequences
+`fastqc -t 8 -o fastqc2 *.P.trim.fq.gz`
 
-### Subsample with seqtk
+### Subsample 1000 reads with seqtk
 `seqtk`
 
 ### Blast subsamples vs. some transcript file
+For Read1
 ```
     blastn \
-    -query 35_2.1000.fasta \
+    -query sample1.R1subsample.fasta \
     -task blastn-short \
-    -db Araport11_genes.20151202.cds.fasta \
-    -out 352vsAraport.txt \
+    -db [dbname] \
+    -out sample1.R1subsample-vscdna.out \
     -outfmt '6 std sstrand' -max_target_seqs 1 -num_threads 8
 ```
 
-#### Inspect results
-`nano`
+Now Read2
+```
+    blastn \
+    -query sample1.R1subsample.fasta \
+    -task blastn-short \
+    -db [dbname] \
+    -out sample1.R1subsample-vscdna.out \
+    -outfmt '6 std sstrand' -max_target_seqs 1 -num_threads 8
+```
+
+### Inspect results
+We're looking to see how many R1,R2 reads are from which strand. If stranded TruSeq was used, expect >85% R1 to (-)strand and R2 to (+)strand
+`nano `
 
 ## Align reads to reference genome w/ splicing information
 `hisat2-build`
