@@ -25,7 +25,12 @@ You will need:
 `seqtk`
 
 ### Blast subsamples vs. some transcript file
-`blastn -outfmt 6 'std sstrand'`
+```blastn \
+-query 35_2.1000.fasta \
+-task blastn-short \
+-db Araport11_genes.20151202.cds.fasta \
+-out 352vsAraport.txt \
+-outfmt '6 std sstrand' -max_target_seqs 1 -num_threads 8 &```
 #### Inspect results
 `nano`
 
