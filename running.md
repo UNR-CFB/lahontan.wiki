@@ -1,3 +1,13 @@
+## Prepare to run
+### Prerequisites
+The following instructions assume that you have [built the rna-seq pipeline as described](https://github.com/UNR-CFB/rna-seq/wiki/build-deploy). Most importantly, many of the commands on this page expect the environment variable `$RNASEQDIR` to be set to this git project's root/base directory.
+### Input data and reference files
+You will need:
+* Paired-end Illumina fastq files. Preferrably zipped (extension .fq.gz or .fastq.gz). This means 2 files per sample. One for Read1, the other for Read2.
+* A reference genome for the organism in study. All chromosomes in a single FASTA format file
+* A GTF-format file for containing the gene and exon coordinates for your reference genome
+* A reference transcriptome (or some set of known transcripts) for your organism 
+
 ## Quality Control
 ### Run fastqc to diagnose problems in your raw inputs
 `fastqc -t N *.fq.gz`
