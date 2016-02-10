@@ -6,7 +6,7 @@ Make a build directory.  This directory will contain all of the applications and
 
 `mkdir build`
 
-## Build samtools
+## Build SAMtools
 1. Change to the src/samtools directory.
 
     `cd src/samtools`
