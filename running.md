@@ -60,24 +60,29 @@ Type `top -s` and press `1` to see the cpu listing. Press `q` to exit. Commands 
 ### Randomly Subsample & convert to fasta
 Subsample 10000 read pairs from two large paired FASTQ files (remember to use the same random seed to keep pairing) and Convert FASTQ to FASTA:
 
-`seqtk sample -s100 read1.P.trim.fq.gz 10000 | seqtk seq -A - > sampled.read1.fa`
-`seqtk sample -s100 read2.P.trim.fq.gz 10000 | seqtk seq -A - > sampled.read2.fa`
+```
+    seqtk sample -s100 read1.P.trim.fq.gz 10000 | seqtk seq -A - > sampled.read1.fa
+    seqtk sample -s100 read2.P.trim.fq.gz 10000 | seqtk seq -A - > sampled.read2.fa
+```
 
 ### Blast subsamples vs. some transcript file
+make blastdb from cdna sequences
+cd $RNASEQDIR/../mouse_refs/
+makeblastdb -in Mus_musculus.GRCm38.cdna.all.fa -dbtype nucl -out Mus_musculus.GRCm38.cdna.all
+
 For Read1
 ```
     blastn \
     -query sampled.read1.fa \
-    -db [dbname] \
+    -db Mus_musculus.GRCm38.cdna.all \
     -out sampled.read1_vscdna.out \
     -task blastn-short -outfmt '6 std sstrand' -max_target_seqs 1 -num_threads 8
 ```
-
 Now Read2
 ```
     blastn \
     -query sampled.read2.fa \
-    -db [dbname] \
+    -db Mus_musculus.GRCm38.cdna.all \
     -out sampled.read2_vscdna.out \
     -task blastn-short -outfmt '6 std sstrand' -max_target_seqs 1 -num_threads 8
 ```
@@ -87,14 +92,16 @@ We're looking to see how many R1,R2 reads are from which strand. If stranded Tru
 `nano `
 
 ## Read Alignment
-Build hisat2 index for reference genome
-`hisat2-build`
+
 Generate splice-sites.txt from GTF file
 `extractsplicesites.py`
+Build hisat2 index for reference genome
+`hisat2-build -ss splicesites.txt Mus_musculus.GRCm38.dna.toplevel.fa Mus_musculus.GRCm38`
 Align with hisat2
-`hisat2`
-Compress SAM to BAM
-`samtools`
 
+hisat2 [options]* -p 8 --known-splicesite-infile splicesites.txt -x Mus_musculus.GRCm38 -1 read1.P.trim.fq.gz -2 read2.P.trim.fq.gz -S aligned.sam
+Compress SAM to BAM
+samtools faidx [genome.fa]
+`samtools view -bT [genome.fa] -@8 aligned.sam -o aligned.bam` 
 ## Generate gene-level unique counts
 `featurecounts`
