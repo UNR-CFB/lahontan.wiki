@@ -1,6 +1,6 @@
 Welcome to the rna-seq wiki!
 
-[[Getting instruction|get]]
+[[Getting instructions|get]]
 
 [[Build and deployment instructions|build-deploy]]
 
