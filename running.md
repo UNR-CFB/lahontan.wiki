@@ -43,15 +43,16 @@ Type `top -s` and press `1` to see the cpu listing. Press `q` to exit. Commands 
 
 ### Trim adapters and low-quality / poly-N using trimmomatic
 ```
-    java -jar $RNASEQDIR/build/Trimmomatic/trimmomatic-0.32.jar \
-    PE -threads 4 -phred33 \
+    java -jar $RNASEQDIR/build/Trimmomatic/trimmomatic-0.35.jar \
+    PE -threads 8 -phred33 \
     read1.fq.gz \
     read2.fq.gz \
     read1.P.trim.fq.gz \
     read1.U.trim.fq.gz \
     read2.P.trim.fq.gz \
     read2.U.trim.fq.gz \
-    ILLUMINACLIP:$RNASEQDIR/build/Trimmomatic/adapters/TruSeq3-PE-2.fa:2:30:10 LEADING:5 TRAILING:5 SLIDINGWINDOW:4:5 MINLEN:25
+    ILLUMINACLIP:$RNASEQDIR/build/Trimmomatic/adapters/TruSeq3-PE-2.fa:2:30:10 \
+    LEADING:5 TRAILING:5 SLIDINGWINDOW:4:5 MINLEN:25
 ```
 
 ### Run fastqc on trimmed paired sequences
@@ -67,16 +68,19 @@ Subsample 10000 read pairs from two large paired FASTQ files (remember to use th
 
 ### Blast subsamples vs. some transcript file
 make blastdb from cdna sequences
-cd $RNASEQDIR/../mouse_refs/
-makeblastdb -in Mus_musculus.GRCm38.cdna.all.fa -dbtype nucl -out Mus_musculus.GRCm38.cdna.all
-
+```
+    cd $RNASEQDIR/../mouse_refs/
+    makeblastdb -in Mus_musculus.GRCm38.cdna.all.fa \
+    -dbtype nucl -out Mus_musculus.GRCm38.cdna.all
+```
 For Read1
 ```
     blastn \
     -query sampled.read1.fa \
     -db Mus_musculus.GRCm38.cdna.all \
     -out sampled.read1_vscdna.out \
-    -task blastn-short -outfmt '6 std sstrand' -max_target_seqs 1 -num_threads 8
+    -task blastn-short -outfmt '6 std sstrand' \
+    -max_target_seqs 1 -num_threads 8
 ```
 Now Read2
 ```
@@ -84,7 +88,8 @@ Now Read2
     -query sampled.read2.fa \
     -db Mus_musculus.GRCm38.cdna.all \
     -out sampled.read2_vscdna.out \
-    -task blastn-short -outfmt '6 std sstrand' -max_target_seqs 1 -num_threads 8
+    -task blastn-short -outfmt '6 std sstrand' \
+    -max_target_seqs 1 -num_threads 8
 ```
 
 ### Inspect results
@@ -100,12 +105,16 @@ python extract_exons.py Mus_musculus.GRCm38.83.chr.gtf > knownexons.txt
 ```
 Build hisat2 index for reference genome
 ```
-hisat2-build -ss splicesites.txt --exon knownexons.txt Mus_musculus.GRCm38.dna.toplevel.fa Mus_musculus.GRCm38
+    hisat2-build -ss splicesites.txt --exon knownexons.txt \
+    Mus_musculus.GRCm38.dna.toplevel.fa Mus_musculus.GRCm38
 ```
 
 Align with hisat2 and capture STDOUT to a log file
 ```
-hisat2 -k 5 -p 8 --dta --phred33 -x Mus_musculus.GRCm38 -1 read1.P.trim.fq.gz -2 read2.P.trim.fq.gz -S aligned.sam > hisat2.aligned.log
+    hisat2 -k 5 -p 8 --dta --phred33 \
+    -x Mus_musculus.GRCm38 \
+    -1 read1.P.trim.fq.gz -2 read2.P.trim.fq.gz \
+    -S aligned.sam > hisat2.aligned.log
 ```
 
 Samtools index the reference genome
@@ -114,10 +123,12 @@ samtools faidx Mus_musculus.GRCm38.dna.toplevel.fa
 ```
 Compress SAMs to BAMs
 ```
-samtools view -bT Mus_musculus.GRCm38.dna.toplevel.fa -@8 aligned.sam -o aligned.bam
-rm aligned.sam
+    samtools view -bT Mus_musculus.GRCm38.dna.toplevel.fa \
+    -@8 aligned.sam -o aligned.bam
+    rm aligned.sam
 ```
 ## Generate gene-level unique counts
 ```
-featureCounts -T 8 -p -C --primary --ignoreDup -t exon -g gene_id -a Mus_musculus.GRCm38.83.chr.gtf -o aligned.counts aligned.bam
+    featureCounts -T 8 -p -C --primary --ignoreDup -t exon -g gene_id \
+    -a Mus_musculus.GRCm38.83.chr.gtf -o aligned.counts aligned.bam
 ```
