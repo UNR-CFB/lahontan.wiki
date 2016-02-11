@@ -35,7 +35,7 @@ Let's use Ensembl's mouse reference, release 83. Let's also put them somewhere j
 
 ## Quality Control
 ### Run fastqc to diagnose problems in your raw inputs
-`cd $RNASEQDIR/../mouse_data/` 
+`cd $RNASEQDIR/../mouse_data/`  
 `mkdir fastqc1`   
 `fastqc -t 8 -o fastqc1 *.fq.gz`
 ### Inspect fastqc output: 
