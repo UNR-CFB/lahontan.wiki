@@ -113,7 +113,8 @@ Samtools index the reference genome
 samtools faidx Mus_musculus.GRCm38.dna.toplevel.fa
 ```
 Compress SAMs to BAMs
-```samtools view -bT Mus_musculus.GRCm38.dna.toplevel.fa -@8 aligned.sam -o aligned.bam
+```
+samtools view -bT Mus_musculus.GRCm38.dna.toplevel.fa -@8 aligned.sam -o aligned.bam
 rm aligned.sam
 ```
 ## Generate gene-level unique counts
