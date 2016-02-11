@@ -94,13 +94,17 @@ We're looking to see how many R1,R2 reads are from which strand. If stranded Tru
 ## Read Alignment
 
 Generate splice-sites.txt from GTF file using hisat2 script `extract_splice_sites.py`
-`python extract_splice_sites.py Mus_musculus.GRCm38.83.chr.gtf > splicesites.txt`
-`python extract_exons.py Mus_musculus.GRCm38.83.chr.gtf > knownexons.txt
+```
+python extract_splice_sites.py Mus_musculus.GRCm38.83.chr.gtf > splicesites.txt
+python extract_exons.py Mus_musculus.GRCm38.83.chr.gtf > knownexons.txt
+```
 Build hisat2 index for reference genome
-`hisat2-build -ss splicesites.txt --exon knownexons.txt Mus_musculus.GRCm38.dna.toplevel.fa Mus_musculus.GRCm38`
+```
+hisat2-build -ss splicesites.txt --exon knownexons.txt Mus_musculus.GRCm38.dna.toplevel.fa Mus_musculus.GRCm38
+```
 
 Align with hisat2 and capture STDOUT to a log file
-`hisat2 [options]* -k 5 -p 8 --dta --phred33 --known-splicesite-infile splicesites.txt -x Mus_musculus.GRCm38 -1 read1.P.trim.fq.gz -2 read2.P.trim.fq.gz -S aligned.sam > hisat2.aligned.log`
+```hisat2 [options]* -k 5 -p 8 --dta --phred33 --known-splicesite-infile splicesites.txt -x Mus_musculus.GRCm38 -1 read1.P.trim.fq.gz -2 read2.P.trim.fq.gz -S aligned.sam > hisat2.aligned.log```
 Samtools index the reference genome
 `samtools faidx Mus_musculus.GRCm38.dna.toplevel.fa`
 Compress SAMs to BAMs
