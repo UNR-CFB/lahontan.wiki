@@ -35,7 +35,7 @@ Let's use Ensembl's mouse reference, release 83. Let's also put them somewhere j
 
 ## Quality Control
 ### Run fastqc to diagnose problems in your raw inputs
-`cd $RNASEQDIR/../mouse_data/`
+`cd $RNASEQDIR/../mouse_data/`  
 `fastqc -t 8 -o fastqc1 *.fq.gz`
 ### Inspect fastqc output: 
 * Open the fastqc html output in a web browser. Observe the Illumina version # and determine if phred33 or phred64 encoded [fastq format](https://en.wikipedia.org/wiki/FASTQ_format#Encoding). 
