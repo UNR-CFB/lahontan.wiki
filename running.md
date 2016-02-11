@@ -25,7 +25,7 @@ Let's use Ensembl's mouse reference, release 83. Let's also put them somewhere j
     mkdir mouse_refs
     cd mouse_refs
     ncftpget ftp://ftp.ensembl.org//pub/release-83/fasta/mus_musculus/dna/Mus_musculus.GRCm38.dna.primary_assembly.fa.gz
-    ncftpget ftp://ftp.ensembl.org/pub/release-83/fasta/mus_musculus/Mus_musculus.GRCm38.cdna.all.fa.gz
+    ncftpget ftp://ftp.ensembl.org/pub/release-83/fasta/mus_musculus/cdna/Mus_musculus.GRCm38.cdna.all.fa.gz
     ncftpget ftp://ftp.ensembl.org/pub/release-83/gtf/mus_musculus/Mus_musculus.GRCm38.83.chr.gtf.gz
     gunzip *.gz
 ```
