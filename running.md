@@ -31,7 +31,7 @@ Let's use Ensembl's mouse reference, release 83. Let's also put them somewhere j
 ```
 
 ### Determine the number of cpu your machine can use
-Type `top -s` and press `1` to see the cpu listing. Press `q` to exit. Commands below will assume you wish to use 8 CPUs for multi-threaded operations.
+`nproc`
 
 ## Quality Control
 ### Run fastqc to diagnose problems in your raw inputs
