@@ -44,7 +44,7 @@ Let's use Ensembl's mouse reference, release 83. Let's also put them somewhere j
 
 ### Trim adapters and low-quality / poly-N using trimmomatic
 ```
-    java -jar $RNASEQDIR/build/Trimmomatic/trimmomatic-0.35.jar \
+    java -jar $RNASEQDIR/Trimmomatic/trimmomatic-0.35.jar \
     PE -threads 8 -phred33 \
     read1.fq.gz \
     read2.fq.gz \
@@ -52,7 +52,7 @@ Let's use Ensembl's mouse reference, release 83. Let's also put them somewhere j
     read1.U.trim.fq.gz \
     read2.P.trim.fq.gz \
     read2.U.trim.fq.gz \
-    ILLUMINACLIP:$RNASEQDIR/build/Trimmomatic/adapters/TruSeq3-PE-2.fa:2:30:10 \
+    ILLUMINACLIP:$RNASEQDIR/Trimmomatic/adapters/TruSeq3-PE-2.fa:2:30:10 \
     LEADING:5 TRAILING:5 SLIDINGWINDOW:4:5 MINLEN:25
 ```
 
