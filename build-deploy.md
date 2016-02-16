@@ -35,7 +35,7 @@ Make a build directory.  This directory will contain all of the applications and
 
 1. Install SeqTk.
 
-    `mkdir ../../build/seqtk`
+    `mkdir ../../build/seqtk`  
     `cp seqtk trimadap ../../build/seqtk`
 
 1. Change to the project root directory.
