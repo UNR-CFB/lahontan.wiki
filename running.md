@@ -13,10 +13,10 @@ You will need:
 ###Put your reads somewhere
 Let's put them somewhere just outside of the git repo (we should change this to inside the repo w/ gitignore files later)
 ```
-    cd $RNASEQDIR
-    cd ..
-    mkdir mouse_data
-    cd mouse_data
+cd $RNASEQDIR
+cd ..
+mkdir mouse_data
+cd mouse_data
 ```
 
 now copy or move your reads (read1.fq.gz and read2.fq.gz) into the `mouse_data` directory
@@ -24,25 +24,29 @@ now copy or move your reads (read1.fq.gz and read2.fq.gz) into the `mouse_data` 
 ###Put your reference genome+gtf+transcripts somewhere else
 Let's use Ensembl's mouse reference, release 83. Let's also put them somewhere just outside of the git repo (we should change this to inside the repo w/ gitignore files later)
 ```
-    cd $RNASEQDIR
-    cd ..
-    mkdir mouse_refs
-    cd mouse_refs
-    ncftpget ftp://ftp.ensembl.org//pub/release-83/fasta/mus_musculus/dna/Mus_musculus.GRCm38.dna.primary_assembly.fa.gz
-    ncftpget ftp://ftp.ensembl.org/pub/release-83/fasta/mus_musculus/cdna/Mus_musculus.GRCm38.cdna.all.fa.gz
-    ncftpget ftp://ftp.ensembl.org/pub/release-83/gtf/mus_musculus/Mus_musculus.GRCm38.83.chr.gtf.gz
-    gunzip *.gz
+cd $RNASEQDIR
+cd ..
+mkdir mouse_refs
+cd mouse_refs
+ncftpget ftp://ftp.ensembl.org//pub/release-83/fasta/mus_musculus/dna/Mus_musculus.GRCm38.dna.primary_assembly.fa.gz
+ncftpget ftp://ftp.ensembl.org/pub/release-83/fasta/mus_musculus/cdna/Mus_musculus.GRCm38.cdna.all.fa.gz
+ncftpget ftp://ftp.ensembl.org/pub/release-83/gtf/mus_musculus/Mus_musculus.GRCm38.83.chr.gtf.gz
+gunzip *.gz
 ```
 
 ### Determine the number of cpu your machine can use
-`nproc`
+```
+nproc
+```
 
 ## Quality Control
 
 ### Run fastqc to diagnose problems in your raw inputs
-`cd $RNASEQDIR/../mouse_data/`  
-`mkdir fastqc1`   
-`fastqc -t 8 -o fastqc1 *.fq.gz`
+```
+cd $RNASEQDIR/../mouse_data/  
+mkdir fastqc1
+fastqc -t 8 -o fastqc1 *.fq.gz
+```
 
 ### Inspect fastqc output: 
 * Open the fastqc html output in a web browser. Observe the Illumina version # and determine if phred33 or phred64 encoded [fastq format](https://en.wikipedia.org/wiki/FASTQ_format#Encoding). 
@@ -50,62 +54,65 @@ Let's use Ensembl's mouse reference, release 83. Let's also put them somewhere j
 
 ### Trim adapters and low-quality / poly-N using trimmomatic
 ```
-    java -jar $RNASEQDIR/Trimmomatic/trimmomatic-0.35.jar \
-    PE -threads 8 -phred33 \
-    read1.fq.gz \
-    read2.fq.gz \
-    read1.P.trim.fq.gz \
-    read1.U.trim.fq.gz \
-    read2.P.trim.fq.gz \
-    read2.U.trim.fq.gz \
-    ILLUMINACLIP:$RNASEQDIR/Trimmomatic/adapters/TruSeq3-PE-2.fa:2:30:10 \
-    LEADING:5 TRAILING:5 SLIDINGWINDOW:4:5 MINLEN:25
+java -jar $RNASEQDIR/Trimmomatic/trimmomatic-0.35.jar \
+PE -threads 8 -phred33 \
+read1.fq.gz \
+read2.fq.gz \
+read1.P.trim.fq.gz \
+read1.U.trim.fq.gz \
+read2.P.trim.fq.gz \
+read2.U.trim.fq.gz \
+ILLUMINACLIP:$RNASEQDIR/Trimmomatic/adapters/TruSeq3-PE-2.fa:2:30:10 \
+LEADING:5 TRAILING:5 SLIDINGWINDOW:4:5 MINLEN:25
 ```
 
 ### Run fastqc on trimmed paired sequences
-`mkdir fastqc2`  
-`fastqc -t 8 -o fastqc2 *.P.trim.fq.gz`
+```
+mkdir fastqc2 
+fastqc -t 8 -o fastqc2 *.P.trim.fq.gz
+```
 
 ### Randomly Subsample & convert to fasta
 Subsample 10000 read pairs from two large paired FASTQ files (remember to use the same random seed to keep pairing) and Convert FASTQ to FASTA:
 
 ```
-    seqtk sample -s100 read1.P.trim.fq.gz 10000 | seqtk seq -A - > sampled.read1.fa
-    seqtk sample -s100 read2.P.trim.fq.gz 10000 | seqtk seq -A - > sampled.read2.fa
+seqtk sample -s100 read1.P.trim.fq.gz 10000 | seqtk seq -A - > sampled.read1.fa
+seqtk sample -s100 read2.P.trim.fq.gz 10000 | seqtk seq -A - > sampled.read2.fa
 ```
 
 ### Blast subsamples vs. some transcript file
 make blastdb from cdna sequences
 ```
-    cd $RNASEQDIR/../mouse_refs/
-    makeblastdb -in Mus_musculus.GRCm38.cdna.all.fa \
-    -dbtype nucl -out Mus_musculus.GRCm38.cdna.all
+cd $RNASEQDIR/../mouse_refs/
+makeblastdb -in Mus_musculus.GRCm38.cdna.all.fa \
+-dbtype nucl -out Mus_musculus.GRCm38.cdna.all
 ```
 
 For Read1
 ```
-    blastn \
-    -query sampled.read1.fa \
-    -db Mus_musculus.GRCm38.cdna.all \
-    -out sampled.read1_vscdna.out \
-    -task blastn-short -outfmt '6 std sstrand' \
-    -max_target_seqs 1 -num_threads 8
+blastn \
+-query sampled.read1.fa \
+-db Mus_musculus.GRCm38.cdna.all \
+-out sampled.read1_vscdna.out \
+-task blastn-short -outfmt '6 std sstrand' \
+-max_target_seqs 1 -num_threads 8
 ```
 
 Now Read2
 ```
-    blastn \
-    -query sampled.read2.fa \
-    -db Mus_musculus.GRCm38.cdna.all \
-    -out sampled.read2_vscdna.out \
-    -task blastn-short -outfmt '6 std sstrand' \
-    -max_target_seqs 1 -num_threads 8
+blastn \
+-query sampled.read2.fa \
+-db Mus_musculus.GRCm38.cdna.all \
+-out sampled.read2_vscdna.out \
+-task blastn-short -outfmt '6 std sstrand' \
+-max_target_seqs 1 -num_threads 8
 ```
 
 ### Inspect results
 We're looking to see how many R1, R2 reads are from which strand. If stranded TruSeq was used, expect >85% R1 to (-)strand and R2 to (+)strand
-
-`nano`  
+```
+nano
+```
 
 ## Read Alignment
 Generate splice-sites.txt from GTF file using hisat2 script `extract_splice_sites.py`
@@ -116,16 +123,16 @@ extract_exons.py Mus_musculus.GRCm38.83.chr.gtf > known_exons.txt
 
 Build hisat2 index for reference genome
 ```
-    hisat2-build -ss splice_sites.txt --exon known_exons.txt \
-    Mus_musculus.GRCm38.dna.toplevel.fa Mus_musculus.GRCm38
+hisat2-build -ss splice_sites.txt --exon known_exons.txt \
+Mus_musculus.GRCm38.dna.toplevel.fa Mus_musculus.GRCm38
 ```
 
 Align with hisat2 and capture STDOUT to a log file
 ```
-    hisat2 -k 5 -p 8 --dta --phred33 \
-    -x Mus_musculus.GRCm38 \
-    -1 read1.P.trim.fq.gz -2 read2.P.trim.fq.gz \
-    -S aligned.sam > hisat2.aligned.log
+hisat2 -k 5 -p 8 --dta --phred33 \
+-x Mus_musculus.GRCm38 \
+-1 read1.P.trim.fq.gz -2 read2.P.trim.fq.gz \
+-S aligned.sam > hisat2.aligned.log
 ```
 
 Samtools index the reference genome
@@ -135,13 +142,13 @@ samtools faidx Mus_musculus.GRCm38.dna.toplevel.fa
 
 Compress SAMs to BAMs
 ```
-    samtools view -bT Mus_musculus.GRCm38.dna.toplevel.fa \
-    -@8 aligned.sam -o aligned.bam
-    rm aligned.sam
+samtools view -bT Mus_musculus.GRCm38.dna.toplevel.fa \
+-@8 aligned.sam -o aligned.bam
+rm aligned.sam
 ```
 
 ## Generate gene-level unique counts
 ```
-    featureCounts -T 8 -p -C --primary --ignoreDup -t exon -g gene_id \
-    -a Mus_musculus.GRCm38.83.chr.gtf -o aligned.counts aligned.bam
+featureCounts -T 8 -p -C --primary --ignoreDup -t exon -g gene_id \
+-a Mus_musculus.GRCm38.83.chr.gtf -o aligned.counts aligned.bam
 ```
