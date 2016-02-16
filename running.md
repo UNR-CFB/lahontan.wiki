@@ -1,6 +1,8 @@
 ## Prepare to run
+
 ### Prerequisites
 The following instructions assume that you have [built the rna-seq pipeline as described](https://github.com/UNR-CFB/rna-seq/wiki/build-deploy). Most importantly, many of the commands on this page expect the environment variable `$RNASEQDIR` to be set to this git project's root/base directory.
+
 ### Input data and reference files
 You will need:
 * Paired-end Illumina fastq files. This means 2 files per sample. One for Read1, the other for Read2. The examples will use files named read1.fq.gz and read2.fq.gz
@@ -16,7 +18,9 @@ Let's put them somewhere just outside of the git repo (we should change this to 
     mkdir mouse_data
     cd mouse_data
 ```
+
 now copy or move your reads (read1.fq.gz and read2.fq.gz) into the `mouse_data` directory
+
 ###Put your reference genome+gtf+transcripts somewhere else
 Let's use Ensembl's mouse reference, release 83. Let's also put them somewhere just outside of the git repo (we should change this to inside the repo w/ gitignore files later)
 ```
@@ -34,10 +38,12 @@ Let's use Ensembl's mouse reference, release 83. Let's also put them somewhere j
 `nproc`
 
 ## Quality Control
+
 ### Run fastqc to diagnose problems in your raw inputs
 `cd $RNASEQDIR/../mouse_data/`  
 `mkdir fastqc1`   
 `fastqc -t 8 -o fastqc1 *.fq.gz`
+
 ### Inspect fastqc output: 
 * Open the fastqc html output in a web browser. Observe the Illumina version # and determine if phred33 or phred64 encoded [fastq format](https://en.wikipedia.org/wiki/FASTQ_format#Encoding). 
 * pay special attn to named over-represented sequences
@@ -75,6 +81,7 @@ make blastdb from cdna sequences
     makeblastdb -in Mus_musculus.GRCm38.cdna.all.fa \
     -dbtype nucl -out Mus_musculus.GRCm38.cdna.all
 ```
+
 For Read1
 ```
     blastn \
@@ -84,6 +91,7 @@ For Read1
     -task blastn-short -outfmt '6 std sstrand' \
     -max_target_seqs 1 -num_threads 8
 ```
+
 Now Read2
 ```
     blastn \
@@ -95,16 +103,17 @@ Now Read2
 ```
 
 ### Inspect results
-We're looking to see how many R1,R2 reads are from which strand. If stranded TruSeq was used, expect >85% R1 to (-)strand and R2 to (+)strand
-`nano `
+We're looking to see how many R1, R2 reads are from which strand. If stranded TruSeq was used, expect >85% R1 to (-)strand and R2 to (+)strand
+
+`nano`  
 
 ## Read Alignment
-
 Generate splice-sites.txt from GTF file using hisat2 script `extract_splice_sites.py`
 ```
 python extract_splice_sites.py Mus_musculus.GRCm38.83.chr.gtf > splicesites.txt
 python extract_exons.py Mus_musculus.GRCm38.83.chr.gtf > knownexons.txt
 ```
+
 Build hisat2 index for reference genome
 ```
     hisat2-build -ss splicesites.txt --exon knownexons.txt \
@@ -123,12 +132,14 @@ Samtools index the reference genome
 ```
 samtools faidx Mus_musculus.GRCm38.dna.toplevel.fa
 ```
+
 Compress SAMs to BAMs
 ```
     samtools view -bT Mus_musculus.GRCm38.dna.toplevel.fa \
     -@8 aligned.sam -o aligned.bam
     rm aligned.sam
 ```
+
 ## Generate gene-level unique counts
 ```
     featureCounts -T 8 -p -C --primary --ignoreDup -t exon -g gene_id \
