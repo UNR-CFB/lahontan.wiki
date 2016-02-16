@@ -122,7 +122,7 @@ extract_splice_sites.py Mus_musculus.GRCm38.83.chr.gtf > splice_sites.txt
 extract_exons.py Mus_musculus.GRCm38.83.chr.gtf > known_exons.txt
 ```
 
-Build hisat2 index for reference genome
+Build hisat2 index for reference genome  
 TODO: Add splice sites and exons to this command for higher accuracy.
 ```
 hisat2-build Mus_musculus.GRCm38.dna.toplevel.fa Mus_musculus.GRCm38
