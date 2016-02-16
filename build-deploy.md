@@ -90,6 +90,12 @@ Once the build directory is moved to its final location, applications can be add
     ``echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``  
     `cd ../../`
 
+1. Add seqtk to the user path
+
+    `cd seqtk/`  
+    ``echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``  
+    `cd ../`
+
 1. Add subread to the user path.
 
     `cd subread/bin/`  
