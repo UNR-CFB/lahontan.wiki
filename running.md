@@ -110,13 +110,13 @@ We're looking to see how many R1, R2 reads are from which strand. If stranded Tr
 ## Read Alignment
 Generate splice-sites.txt from GTF file using hisat2 script `extract_splice_sites.py`
 ```
-python extract_splice_sites.py Mus_musculus.GRCm38.83.chr.gtf > splicesites.txt
+python extract_splice_sites.py Mus_musculus.GRCm38.83.chr.gtf > splice_sites.txt
 python extract_exons.py Mus_musculus.GRCm38.83.chr.gtf > knownexons.txt
 ```
 
 Build hisat2 index for reference genome
 ```
-    hisat2-build -ss splicesites.txt --exon knownexons.txt \
+    hisat2-build -ss splice_sites.txt --exon knownexons.txt \
     Mus_musculus.GRCm38.dna.toplevel.fa Mus_musculus.GRCm38
 ```
 
