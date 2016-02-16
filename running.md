@@ -124,12 +124,12 @@ extract_exons.py Mus_musculus.GRCm38.83.chr.gtf > known_exons.txt
 
 Build hisat2 index for reference genome
 ```
-hisat2-build -ss splice_sites.txt --exon known_exons.txt \
-Mus_musculus.GRCm38.dna.toplevel.fa Mus_musculus.GRCm38
+hisat2-build Mus_musculus.GRCm38.dna.toplevel.fa Mus_musculus.GRCm38
 ```
 
 Align with hisat2 and capture STDOUT to a log file
 ```
+Add equivalent options: -ss splice_sites.txt --exon known_exons.txt
 hisat2 -k 5 -p 8 --dta --phred33 \
 -x Mus_musculus.GRCm38 \
 -1 read1.P.trim.fq.gz -2 read2.P.trim.fq.gz \
