@@ -114,8 +114,11 @@ We're looking to see how many R1, R2 reads are from which strand. If stranded Tr
 nano sampled.read1_vscdna.out
 nano sampled.read2_vscdna.out
 ```
+TODO: use a program to determine strandedness
 
 ## Read Alignment
+TODO: Conditionally execute stranded vs non-stranded based on inspection results
+
 Generate splice-sites.txt from GTF file using hisat2 script `extract_splice_sites.py`
 ```
 extract_splice_sites.py Mus_musculus.GRCm38.83.chr.gtf > splice_sites.txt
