@@ -42,6 +42,19 @@ Make a build directory.  This directory will contain all of the applications and
 
     `cd ../../`
 
+##Copy stranded_classifier to build directory.
+1. Change to the src directory.
+
+    `cd src/`
+
+1. Copy the stranded_classifier directory to build.
+
+    `cp -r stranded_classifier ../`
+
+1. Change to the project root directory.
+
+    `cd ../`
+
 ##Copy vendored applications to build directory.
 The bin directory contains ready-to-run binaries of pipeline applications.
 
@@ -94,6 +107,12 @@ Once the build directory is moved to its final location, applications can be add
 
     `cd seqtk/`  
     ``echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``  
+    `cd ../`
+
+1. Add stranded_classifier to the user path.
+
+    `cd stranded_classifier`
+    `echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``
     `cd ../`
 
 1. Add subread to the user path.
