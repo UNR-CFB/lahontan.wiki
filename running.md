@@ -110,11 +110,11 @@ blastn \
 
 ### Inspect results
 We're looking to see how many R1, R2 reads are from which strand. If stranded TruSeq was used, expect >85% R1 to (-)strand and R2 to (+)strand
+
+Use the stranded classifier to determine if the reads are stranded.  Reads are stranded if the classifier result is "True".
 ```
-nano sampled.read1_vscdna.out
-nano sampled.read2_vscdna.out
+stranded_classifier.py -1 sampled.read1_vscdna.out -2 sampled.read2_vscdna.out
 ```
-TODO: use a program to determine strandedness
 
 ## Read Alignment
 TODO: Conditionally execute stranded vs non-stranded based on inspection results
