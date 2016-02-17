@@ -131,12 +131,15 @@ TODO: Add splice sites and exons to this command for higher accuracy.
 hisat2-build Mus_musculus.GRCm38.dna.toplevel.fa Mus_musculus.GRCm38
 ```
 
-Align with hisat2 and capture STDOUT to a log file
+Align with hisat2 and capture STDOUT to a log file  
+
+Add equivalent options: --exon known_exons.txt
 ```
-Add equivalent options: -ss splice_sites.txt --exon known_exons.txt
+
 hisat2 -k 5 -p 8 --dta --phred33 \
 -x Mus_musculus.GRCm38 \
 -1 read1.P.trim.fq.gz -2 read2.P.trim.fq.gz \
+--known-splicesite-infile splice_sites.txt \
 -S aligned.sam > hisat2.aligned.log
 ```
 
