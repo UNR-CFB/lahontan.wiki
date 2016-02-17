@@ -17,7 +17,7 @@ Make a build directory.  This directory will contain all of the applications and
 
 1. If there were no configuration errors, build and install samtools.
 
-    `make`
+    `make`  
     `make prefix=../../build/samtools install`
 
 1. Change to the project root directory.
