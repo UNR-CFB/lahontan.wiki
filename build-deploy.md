@@ -112,7 +112,7 @@ Once the build directory is moved to its final location, applications can be add
 1. Add stranded_classifier to the user path.
 
     `cd stranded_classifier`  
-    `echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``  
+    ``echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``  
     `cd ../`
 
 1. Add subread to the user path.
