@@ -137,9 +137,9 @@ Add equivalent options: --exon known_exons.txt
 ```
 
 hisat2 -k 5 -p 8 --dta --phred33 \
+--known-splicesite-infile splice_sites.txt \
 -x Mus_musculus.GRCm38 \
 -1 read1.P.trim.fq.gz -2 read2.P.trim.fq.gz \
---known-splicesite-infile splice_sites.txt \
 -S aligned.sam > hisat2.aligned.log
 ```
 
