@@ -49,7 +49,7 @@ Make a build directory.  This directory will contain all of the applications and
 
 1. Copy the stranded_classifier directory to build.
 
-    `cp -r stranded_classifier ../`
+    `cp -r stranded_classifier ../build`
 
 1. Change to the project root directory.
 
