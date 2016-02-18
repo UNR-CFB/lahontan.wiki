@@ -36,7 +36,7 @@ gunzip *.gz
 nproc
 ```
 
-## Prepare the data warehouse
+## Prepare the reference data warehouse
 These steps will prepare the organism reference genome for use with the RNA-Seq pipeline. The following steps should be run only once per reference genome.
 
 ### Make a blastdb from cdna sequences
