@@ -70,6 +70,13 @@ The bin directory contains ready-to-run binaries of pipeline applications.
 
     `cd ../`
 
+##Copy scripts
+The scripts directory contains RNA-Seq helper applications.
+
+1. Copy the scripts directory.
+
+    `cp -r scripts ../build/`
+
 ##Deployment
 The build directory contains the RNA-Seq pipeline.  It can be renamed and moved to your preferred file system location.
 
