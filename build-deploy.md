@@ -75,7 +75,7 @@ The scripts directory contains RNA-Seq helper applications.
 
 1. Copy the scripts directory.
 
-    `cp -r scripts ../build/`
+    `cp -r scripts/ build/`
 
 ##Deployment
 The build directory contains the RNA-Seq pipeline.  It can be renamed and moved to your preferred file system location.
@@ -109,6 +109,12 @@ Once the build directory is moved to its final location, applications can be add
     `cd samtools/bin/`  
     ``echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``  
     `cd ../../`
+
+1. Add scripts to the user path.
+
+    `cd scripts/`  
+    ``echo 'export PATH=$PATH:'`pwd` >> $HOME/.bashrc``  
+    `cd ../`
 
 1. Add seqtk to the user path
 
