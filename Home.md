@@ -4,6 +4,6 @@ Welcome to the rna-seq wiki!
 
 [[Build and deployment instructions|build-deploy]]
 
-[[Running instructions|running]]
+[[Running instructions|Running-the-RNA-seq-pipeline]]
 
 [[Committing changes instructions|committing]]
