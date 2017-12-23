@@ -3,12 +3,10 @@
 ## Cloning the repository
 If you have not cloned the RNA-Seq pipeline run the following command.
 
-    git clone --recursive https://github.com/UNR-CFB/rna-seq.git
-
-You will be prompted for your GitHub username and password.
+    git clone --recursive https://github.com/UNR-CFB/lahontan.git
 
 ## Submodules
-SeqTK was added as a submodule to the RNA-Seq pipeline.  If you cloned the repository without the `--recursive` flag the submodules were not retrieved.  To retrieve the submodules run the following commands.
+Lahontan carries several dependencies as submodules.  If you cloned the repository without the `--recursive` flag the submodules were not retrieved.  To retrieve the submodules run the following commands.
 
     git submodule init
     git submodule update
