@@ -1,4 +1,5 @@
-#Committing changes to the RNA-Seq pipeline repository
+# Committing changes to the RNA-Seq pipeline repository
+
 The following commands assume you are operating from the project root directory.
 
 1. Pull the newest changes from the repository before attempting to push.
