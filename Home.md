@@ -1,4 +1,4 @@
-Welcome to the rna-seq wiki!
+Welcome to the lahontan wiki!
 
 [[Getting instructions|get]]
 
