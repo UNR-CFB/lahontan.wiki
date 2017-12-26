@@ -1,5 +1,15 @@
 # Building lahontan
-The following instructions assume you are in the lahontan project root. The environment variable `$RNASEQDIR` will point to the `bin/` directory inside of the lahontan project root.
+The following instructions assume you are in the lahontan project root after cloning the repository with:
+
+```
+git clone --recursive https://github.com/UNR-CFB/lahontan.git
+```
+
+and changing into the project root with:
+
+```
+cd lahontan
+```
 
 ## From Source
 
@@ -41,6 +51,8 @@ Additionally, it may be useful to link your R executable to the project `bin/` d
 ln -s /usr/local/bin/Rscript $RNASEQDIR/Rscript
 ln -s /usr/local/bin/R $RNASEQDIR/R
 ```
+
+Note: The environment variable `$RNASEQDIR` points to the `bin/` directory inside of the lahontan project root.
 
 ## From Singularity Image
 
