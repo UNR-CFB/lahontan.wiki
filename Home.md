@@ -4,6 +4,4 @@ Welcome to the rna-seq wiki!
 
 [[Build and deployment instructions|build-deploy]]
 
-[[Example Project|Example Project]]
-
 [[Committing changes instructions|committing]]
