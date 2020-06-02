@@ -16,7 +16,7 @@ The following commands assume you are operating from the project root directory.
 
 4. Commit the changes. A text editor will start.  Input a description of your changes and save the file.
 
-    `git commit <-m "commit description">`
+    `git commit -m "commit description"`
 
 5. Push your changes to GitHub.
 
